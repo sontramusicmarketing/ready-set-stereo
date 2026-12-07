@@ -117,6 +117,49 @@ nav a:hover{color:var(--pink)}
 .duo{margin-top:28px;border-radius:16px;overflow:hidden;border:1px solid var(--line);transform:rotate(-1.5deg);box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .duo img{width:100%}
 @media(max-width:760px){.photos{grid-template-columns:1fr}}
+
+/* shows & booking */
+.showhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.showhead h2{margin:0}
+.kicker2{margin:0 0 6px;color:var(--blue);font:700 18px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase}
+.sub{font-size:26px;margin:40px 0 14px;color:var(--ink)}
+.dates{display:grid;gap:10px}
+.date{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--panel);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 18px}
+.date .d{font:900 30px/1 "Big Shoulders Display",sans-serif;color:var(--pink);text-align:center}
+.date .d small{display:block;font-size:15px;color:var(--mute);margin-top:4px}
+.date b{display:block;font-size:18px}
+.date span{color:var(--mute);font-size:15px}
+.date a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border:1px solid var(--pink);border-radius:999px;text-decoration:none;font-weight:600;white-space:nowrap}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:22px;color:var(--mute)}
+.empty a{color:var(--pink);font-weight:600}
+.formats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.fmt{background:var(--panel);border-radius:16px;padding:24px;border:1px solid var(--line)}
+.fmt h3{font-size:30px}
+.fmt p{color:var(--mute);margin:6px 0 12px}
+.fmt ul{margin:0;padding-left:18px}
+.tagp{display:inline-block;background:var(--pink);color:#fff;font:700 14px/1 Barlow,sans-serif;padding:6px 10px;border-radius:999px;margin-bottom:10px}
+.tagp.blue{background:var(--blue);color:#0d0618}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.1);border-radius:14px;overflow:hidden;margin:0}
+.facts div{background:var(--panel);padding:16px 18px}
+.facts dt{color:var(--mute);font-size:14px}
+.facts dd{margin:2px 0 0;font-weight:600}
+.facts small{color:var(--mute);font-weight:400}
+.bookwrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);margin-top:48px;background:linear-gradient(135deg,#2a0c3f,#160b28);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,44px);scroll-margin-top:80px}
+.booktitle{font-size:clamp(34px,4.5vw,48px)}
+.booktitle .script{color:var(--pink);font-size:1.25em}
+.bookwrap p{color:var(--mute)}
+.bookwrap a{color:var(--pink);overflow-wrap:anywhere}
+.presskit a{font-weight:600}
+.bookform{display:grid;gap:12px}
+.bookform label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.bookform input,.bookform select,.bookform textarea{min-height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(13,6,24,.6);color:var(--ink);font:16px Barlow,sans-serif;padding:10px 14px}
+.bookform textarea{resize:vertical}
+.bookform .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bookform .btn{justify-self:start}
+.bookform .popdone{font-size:34px}
+@media(max-width:760px){.bookwrap{grid-template-columns:1fr}.date{grid-template-columns:70px minmax(0,1fr)}.date a{grid-column:1/-1;justify-content:center}}
+@media(max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.bookform .two{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
 /* about */
 .about .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
 .about .pull{font:400 clamp(44px,6vw,72px)/1 "Mr Dafoe",cursive;color:var(--pink);text-shadow:0 0 14px rgba(255,45,134,.5);margin:0}
@@ -170,7 +213,7 @@ footer .soc{justify-content:center;margin-bottom:10px}
   <div class="wrap">
     <a class="logo" href="#home">Ready Set <b>STEREO</b></a>
     <nav aria-label="Main">
-      <a href="#music">Music</a><a href="#videos">Videos</a><a href="#shows">Shows</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#" data-link="merch">Merch</a>
+      <a href="#music">Music</a><a href="#shows">Shows</a><a href="#videos" id="navVideos">Videos</a><a href="#about">About</a><a href="#contact" id="navContact">Contact</a><a href="#" data-link="merch">Merch</a><a href="#book" style="color:var(--pink)">Book us</a>
     </nav>
     <div class="soc" id="socTop"></div>
   </div>
@@ -183,10 +226,10 @@ footer .soc{justify-content:center;margin-bottom:10px}
   <div class="wrap">
     <div>
       <h1><span class="script">ready set</span><span class="big">STEREO</span></h1>
-      <p class="tag">Real songs. Real stories. Questionable senses of humor. Alt-rock/pop from Boise, Idaho.</p>
+      <p class="tag">Real songs. Real stories. Questionable senses of humor. Alt Rock/Pop Duo from Boise, Idaho.</p>
       <div class="ctas">
-        <a class="btn" href="#" data-link="spotify">Listen now</a>
-        <a class="btn ghost" href="#" data-link="merch">Merch store</a>
+        <a class="btn" href="listen/">Listen now</a>
+        <a class="btn ghost" href="#book">Book a show</a>
       </div>
     </div>
     <div class="sleeve">
@@ -203,7 +246,7 @@ footer .soc{justify-content:center;margin-bottom:10px}
       <p class="kicker">Most played</p>
       <h2>"Fork in the Road"</h2>
       <p>The track everyone keeps coming back to. Turn it up, roll the windows down, and pick a direction.</p>
-      <a class="btn" href="#" data-link="spotify">Stream it now</a>
+      <a class="btn" href="listen/">Hear more</a>
     </div>
   </div>
 </section>
@@ -221,7 +264,7 @@ footer .soc{justify-content:center;margin-bottom:10px}
         <div>
           <h3>Listen/Hear</h3>
           <p>Debut album, 2023</p>
-          <a class="btn" href="#" data-link="spotify">Play album</a>
+          <a class="btn" href="listen/">Play album</a>
         </div>
       </div>
       <div class="album" style="margin-top:16px;border-style:dashed">
@@ -236,33 +279,81 @@ footer .soc{justify-content:center;margin-bottom:10px}
   </div>
 </section>
 
+<section class="band shows" id="shows">
+  <div class="wrap">
+    <div class="showhead">
+      <div>
+        <p class="kicker2">Live in the Treasure Valley and beyond</p>
+        <h2>Shows &amp; booking</h2>
+      </div>
+      <a class="btn" href="#book">Book Fluff &amp; Marcus</a>
+    </div>
+
+    <div class="photos">
+      <figure><img src="live.jpg" alt="Ready Set Stereo performing live under blue and orange stage lights" width="1179" height="763" loading="lazy"><figcaption>Live</figcaption></figure>
+      <figure><img src="acoustic.jpg" alt="Fahd and Marcus playing an acoustic set, in black and white" width="1400" height="788" loading="lazy" style="object-position:30% center"><figcaption>Fluff &amp; Marcus</figcaption></figure>
+    </div>
+
+    <div class="showbox" style="margin-top:20px">
+      <div>
+        <h3>Catch <span class="script">Fluff &amp; Marcus</span> live</h3>
+        <p>Acoustically, the duo performs as &ldquo;Fluff &amp; Marcus&rdquo; all over Idaho&rsquo;s Treasure Valley. They Acousti-fy a mix of pop and rock songs from the &rsquo;70s thru &rsquo;00s along with their originals.</p>
+        <p>For local public and private bookings, hit the <strong style="color:var(--ink)">Book a show</strong> button.</p>
+        <p><small>New show dates are posted on <a data-link="instagram" data-text style="color:var(--pink)">Instagram</a> and <a data-link="facebook" data-text style="color:var(--pink)">Facebook</a> first.</small></p>
+      </div>
+      <div class="ctas"><a class="btn" href="#book">Book a show</a></div>
+    </div>
+
+    <h3 class="sub">Upcoming</h3>
+    <div class="dates" id="dates"></div>
+
+    <h3 class="sub">Book the duo</h3>
+    <div class="formats">
+      <div class="fmt">
+        <span class="tagp blue">Acoustic/Vocal Duo</span>
+        <h3>Fluff &amp; Marcus</h3>
+        <p>Acoustic takes on pop and rock songs from the &rsquo;70s thru &rsquo;00s, plus originals.</p>
+        <ul><li>Restaurants, breweries, wineries</li><li>Private and corporate events</li><li>Support slots, festivals and markets</li></ul>
+      </div>
+    </div>
+
+    <div class="bookwrap" id="book">
+      <div>
+        <h3 class="booktitle">Book <span class="script">Fluff &amp; Marcus</span></h3>
+        <p>Tell us about the date and the room and we'll get back to you fast.<span id="bookMailWrap" hidden> Prefer email? <a id="bookMail"></a></span></p>
+        <p class="presskit"><strong>Press photos:</strong>
+          <a href="live.jpg" download>Live</a> · <a href="acoustic.jpg" download>Acoustic</a> · <a href="duo.jpg" download>Duo</a> · <a href="cover.jpg" download>Album art</a>
+        </p>
+      </div>
+      <form id="bookForm" class="bookform">
+        <input type="hidden" name="source" value="booking-request">
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Venue or event<input name="venue" required></label>
+        <div class="two">
+          <label>Date<input name="date" type="date"></label>
+          <label>City<input name="city" placeholder="Boise, ID"></label>
+        </div>
+        <input type="hidden" name="format" value="Fluff &amp; Marcus (acoustic/vocal duo)">
+        <label>Details<textarea name="message" rows="3" placeholder="Set length, budget, load-in, anything else"></textarea></label>
+        <button class="btn" type="submit">Send booking request</button>
+        <p class="err" id="bookErr" role="alert">Preview only: this form isn't connected yet.</p>
+        <p class="popdone" id="bookDone" role="status">Got it. We'll be in touch!</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+
 <section class="band" id="videos">
   <div class="wrap">
     <h2>Music videos</h2>
     <div class="vids" id="vids"></div>
-    <p class="note">Demo placeholders: swap in the band's YouTube links.</p>
   </div>
 </section>
 
-<section class="band shows" id="shows">
-  <div class="wrap">
-    <h2>Shows</h2>
-    <div class="photos">
-      <figure><img src="live.jpg" alt="Ready Set Stereo performing live under blue and orange stage lights" width="1179" height="763" loading="lazy"><figcaption>Live</figcaption></figure>
-      <figure><img src="acoustic.jpg" alt="Fahd and Marcus playing an acoustic set, in black and white" width="1400" height="788" loading="lazy" style="object-position:30% center"><figcaption>Fahd &amp; Marcus</figcaption></figure>
-    </div>
-    <div class="showbox">
-      <div>
-        <h3>Catch <span class="script">Fahd &amp; Marcus</span> live</h3>
-        <p>Acoustically, the duo plays as "Fahd &amp; Marcus" all over Idaho's Treasure Valley. New dates are posted on Instagram first.</p>
-      </div>
-      <div class="ctas">
-        <a class="btn" href="#" data-link="instagram">See dates</a>
-        <a class="btn ghost" href="#contact">Book a show</a>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <section class="band about" id="about">
   <div class="wrap">
@@ -273,10 +364,10 @@ footer .soc{justify-content:center;margin-bottom:10px}
     </div>
     <div>
       <p>Ready Set Stereo is an original alt-rock/pop duo from Boise, Idaho. Inspired by bands like Incubus, Linkin Park, Maroon 5 and Audioslave, they write music that pairs memorable hooks with honest, vulnerable lyrics drawn from personal experience and life's ups and downs.</p>
-      <p>Their debut album, <em>Listen/Hear</em>, came out in 2023, and they're in production on their second release, expected in 2027. Known acoustically as "Fahd &amp; Marcus," the duo plays regularly throughout the Treasure Valley, bringing the same authenticity and connection to the stage that drives their original music.</p>
+      <p>Their debut album, <em>Listen/Hear</em>, came out in 2023, and they're in production on their second release, expected in 2027. Known acoustically as "Fluff &amp; Marcus," the duo plays regularly throughout the Treasure Valley, bringing the same authenticity and connection to the stage that drives their original music.</p>
       <div class="members">
         <div><h3>Fahd Ismail</h3><small>Formerly of Fly2Void</small></div>
-        <div><h3>Marcus Dylan</h3><small>Formerly of Cold Shoulder</small></div>
+        <div><h3>Marcus Dylan</h3><small>2-Day Rental<br>Formerly of Cold Shoulder</small></div>
       </div>
     </div>
   </div>
@@ -286,7 +377,6 @@ footer .soc{justify-content:center;margin-bottom:10px}
   <div class="wrap">
     <h2>Contact</h2>
     <div class="cards" id="cards"></div>
-    <p class="note">Demo placeholders: replace with the band's real addresses.</p>
   </div>
 </section>
 
@@ -299,6 +389,7 @@ footer .soc{justify-content:center;margin-bottom:10px}
       <input id="email" name="email" type="email" required placeholder="you@email.com" autocomplete="email">
       <button class="btn" type="submit">Sign up</button>
     </form>
+    <p class="err" id="signupErr" role="alert" style="margin:12px 0 0">Preview only: this form isn't connected yet.</p>
     <p class="thanks" id="thanks" role="status">Thanks! You're on the list.</p>
   </div>
 </section>
@@ -311,17 +402,17 @@ footer .soc{justify-content:center;margin-bottom:10px}
     <img src="cover.jpg" alt="" width="800" height="780">
     <div class="popin">
       <span class="script">psst&hellip;</span>
-      <h3 id="popTitle">Get an exclusive recording</h3>
-      <p>Drop your email and we'll send you a Ready Set Stereo track you can't hear anywhere else.</p>
+      <h3 id="popTitle">Join the RSS Fam</h3>
+      <p>Get new songs, acoustic versions, behind the scenes and occasional RSS nonsense.</p>
       <form id="popForm">
         <label for="popEmail" style="position:absolute;left:-9999px">Email address</label>
         <input id="popEmail" name="email" type="email" required placeholder="you@email.com" autocomplete="email">
-        <input type="hidden" name="source" value="exclusive-recording-popup">
-        <button class="btn" type="submit">Send me the song</button>
+        <input type="hidden" name="source" value="popup">
+        <button class="btn" type="submit">Join the fam</button>
       </form>
-      <p class="err" id="popErr" role="alert">Something went wrong. Try again in a sec.</p>
-      <p class="popdone" id="popDone" role="status">Check your inbox!</p>
-      <small>No spam. Just music and the occasional bad joke.</small>
+      <p class="err" id="popErr" role="alert">Preview only: this form isn't connected yet.</p>
+      <p class="popdone" id="popDone" role="status">Welcome to the fam!</p>
+      <small>We won't blow up your inbox.</small>
     </div>
   </div>
 </div>
@@ -334,17 +425,26 @@ footer .soc{justify-content:center;margin-bottom:10px}
 <script>
 {
   // ===== EDIT THESE LINKS =====
+  // Anything left empty stays hidden on the site and appears once you fill it in.
   const LINKS = {
-    spotify: "#", apple: "#", youtube: "#", instagram: "#", tiktok: "#", facebook: "#", merch: "#", bandcamp: "#"
+    spotify: "https://open.spotify.com/artist/64RfvwfspqAh61UHHetYuu", apple: "https://music.apple.com/us/artist/ready-set-stereo/1684473745", amazon: "https://www.amazon.com/music/player/artists/B0C3GS9GB7/ready-set-stereo", youtube: "", instagram: "", tiktok: "", facebook: "", merch: "", bandcamp: ""
   };
-  const FORM_ENDPOINT = ""; // see "Email sending" below
-  const TRACKS = ["Fork in the Road", "Disco Party", "10 & 12", "Lifted"];
-  const VIDEOS = [{t: "Fork in the Road", url: "#"}, {t: "Disco Party", url: "#"}, {t: "Live in Boise", url: "#"}];
-  const CONTACTS = [
-    {h: "Management", e: "management@readysetstereo.com"},
-    {h: "Booking", e: "booking@readysetstereo.com"},
-    {h: "General", e: "hello@readysetstereo.com"}
+  const FORM_ENDPOINT = ""; // booking form only: paste your Formspree URL (see "Email sending" below)
+  // Email list: paste the MailerLite form action URL, e.g. "https://assets.mailerlite.com/jsonp/123456/forms/987654321/subscribe"
+  const LIST_ENDPOINT = "";
+  // Upcoming shows. Add one line per show; past dates hide themselves.
+  // Example: {date: "2027-01-17", venue: "Neurolux", city: "Boise, ID", tickets: "https://..."},
+  const SHOWS = [
   ];
+  const BOOKING_EMAIL = "";
+  const TRACKS = ["Fork in the Road", "Disco Party", "10 & 12", "Lifted"];
+  // Example: {t: "Fork in the Road", url: "https://youtu.be/..."}
+  const VIDEOS = [];
+  const CONTACTS = [
+    {h: "Management", e: ""},
+    {h: "Booking", e: BOOKING_EMAIL},
+    {h: "General", e: ""}
+  ].filter(c => c.e);
   // ============================
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
@@ -356,15 +456,15 @@ footer .soc{justify-content:center;margin-bottom:10px}
     facebook: '<path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/>'
   };
   const PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
-  const socHTML = ["spotify","instagram","tiktok","youtube","facebook"].map(k =>
+  const socHTML = ["spotify","instagram","tiktok","youtube","facebook"].filter(k => LINKS[k]).map(k =>
     `<a href="${esc(LINKS[k])}" aria-label="${k}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24">${ICON[k]}</svg></a>`).join("");
   document.getElementById("socTop").innerHTML = socHTML;
   document.getElementById("socBot").innerHTML = socHTML;
 
   document.getElementById("tracks").innerHTML = TRACKS.map(t =>
-    `<li><img src="cover.jpg" alt="" loading="lazy"><span class="t">${esc(t)}</span><a href="${esc(LINKS.spotify)}" aria-label="Play ${esc(t)}" target="_blank" rel="noopener">${PLAY}</a></li>`).join("");
+    `<li><img src="cover.jpg" alt="" loading="lazy"><span class="t">${esc(t)}</span><a href="listen/" aria-label="Play ${esc(t)}">${PLAY}</a></li>`).join("");
 
-  document.getElementById("stores").innerHTML = [["Spotify","spotify"],["Apple Music","apple"],["YouTube","youtube"],["Bandcamp","bandcamp"]].map(([n,k]) =>
+  document.getElementById("stores").innerHTML = [["Spotify","spotify"],["Apple Music","apple"],["Amazon Music","amazon"],["YouTube","youtube"],["Bandcamp","bandcamp"]].filter(([n,k]) => LINKS[k]).map(([n,k]) =>
     `<a href="${esc(LINKS[k])}" target="_blank" rel="noopener">${n}</a>`).join("");
 
   document.getElementById("vids").innerHTML = VIDEOS.map((v,i) =>
@@ -373,16 +473,38 @@ footer .soc{justify-content:center;margin-bottom:10px}
   document.getElementById("cards").innerHTML = CONTACTS.map(c =>
     `<div class="card"><h3>${esc(c.h)}</h3><a href="mailto:${esc(c.e)}">${esc(c.e)}</a></div>`).join("");
 
-  document.querySelectorAll("[data-link]").forEach(a => { a.href = LINKS[a.dataset.link] || "#"; if (a.href.indexOf("#") !== a.href.length - 1) { a.target = "_blank"; a.rel = "noopener"; } });
+  document.querySelectorAll("[data-link]").forEach(a => {
+    const url = LINKS[a.dataset.link];
+    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+    else if ("text" in a.dataset) a.replaceWith(a.textContent);
+    else if (!("keep" in a.dataset)) a.remove();
+  });
+  if (!VIDEOS.length) { document.getElementById("videos").remove(); document.getElementById("navVideos").remove(); }
+  if (!CONTACTS.length) { document.getElementById("contact").remove(); document.getElementById("navContact").href = "#book"; }
 
   // Email sending: paste your Formspree form URL here (e.g. "https://formspree.io/f/abcdwxyz").
   // Leave it empty and the forms just show the thank-you message (demo mode).
   const send = async form => {
-    if (!FORM_ENDPOINT) return true;
+    if (!FORM_ENDPOINT) return false;
     try {
       const r = await fetch(FORM_ENDPOINT, {method: "POST", body: new FormData(form), headers: {Accept: "application/json"}});
       return r.ok;
     } catch (err) { return false; }
+  };
+  // Email list (MailerLite): adds the email to the band's list, which triggers the welcome email.
+  const joinList = async form => {
+    if (!LIST_ENDPOINT) return false;
+    const fd = new FormData();
+    fd.append("fields[email]", form.querySelector("input[type=email]").value.trim());
+    fd.append("ml-submit", "1");
+    fd.append("anticsrf", "true");
+    try {
+      const r = await fetch(LIST_ENDPOINT, {method: "POST", body: fd, headers: {Accept: "application/json"}});
+      return r.ok;
+    } catch (err) {
+      // Some browsers block reading MailerLite's reply; the signup still goes through.
+      try { await fetch(LIST_ENDPOINT, {method: "POST", body: fd, mode: "no-cors"}); return true; } catch (e2) { return false; }
+    }
   };
   const store = {
     get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -391,7 +513,9 @@ footer .soc{justify-content:center;margin-bottom:10px}
 
   document.getElementById("signup").addEventListener("submit", async e => {
     e.preventDefault();
-    if (await send(e.target)) {
+    const ok = await joinList(e.target);
+    document.getElementById("signupErr").style.display = ok ? "none" : "block";
+    if (ok) {
       e.target.style.display = "none";
       document.getElementById("thanks").style.display = "block";
       store.set("rss_signed_up", "1");
@@ -421,13 +545,34 @@ footer .soc{justify-content:center;margin-bottom:10px}
   addEventListener("keydown", e => { if (e.key === "Escape" && pop.classList.contains("open")) closePop(); });
   document.getElementById("popForm").addEventListener("submit", async e => {
     e.preventDefault();
-    const ok = await send(e.target);
+    const ok = await joinList(e.target);
     document.getElementById("popErr").style.display = ok ? "none" : "block";
     if (ok) {
       e.target.style.display = "none";
       document.getElementById("popDone").style.display = "block";
       store.set("rss_signed_up", "1");
       setTimeout(closePop, 2500);
+    }
+  });
+
+  // Shows list
+  const ext = (k, n) => LINKS[k] ? `<a href="${esc(LINKS[k])}" target="_blank" rel="noopener">${n}</a>` : n;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const upcoming = SHOWS.filter(x => new Date(x.date + "T00:00") >= today).sort((a,b) => a.date.localeCompare(b.date));
+  const M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  document.getElementById("dates").innerHTML = upcoming.length ? upcoming.map(x => {
+    const d = new Date(x.date + "T00:00");
+    return `<div class="date"><div class="d">${d.getDate()}<small>${M[d.getMonth()]}</small></div><div><b>${esc(x.venue)}</b><span>${esc(x.city || "")}</span></div>${x.tickets ? `<a href="${esc(x.tickets)}" target="_blank" rel="noopener">Tickets</a>` : `<a href="#" style="opacity:.6;pointer-events:none">Free / at door</a>`}</div>`;
+  }).join("") : `<div class="empty">New dates are posted on ${ext("instagram","Instagram")} and ${ext("facebook","Facebook")} first, or <a href="#book">book us for yours</a>.</div>`;
+
+  const bm = document.getElementById("bookMail"); document.getElementById("bookMailWrap").hidden = !BOOKING_EMAIL; bm.textContent = BOOKING_EMAIL; bm.href = "mailto:" + BOOKING_EMAIL;
+  document.getElementById("bookForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const ok = await send(e.target);
+    document.getElementById("bookErr").style.display = ok ? "none" : "block";
+    if (ok) {
+      [...e.target.children].forEach(c => { if (c.id !== "bookDone") c.style.display = "none"; });
+      document.getElementById("bookDone").style.display = "block";
     }
   });
   document.getElementById("yr").textContent = new Date().getFullYear();
