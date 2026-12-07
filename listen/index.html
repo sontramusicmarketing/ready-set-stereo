@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ready Set Stereo · Listen</title>
+<!-- Listen page for QR codes and the Listen buttons: not in the menu, kept out of search results -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d0618">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mr+Dafoe&family=Big+Shoulders+Display:wght@700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0618;--bg2:#160b28;--panel:#1d1033;--ink:#f6eefe;--mute:#b9a8d4;--pink:#ff2d86;--blue:#3fb4ff;--line:rgba(255,45,134,.35)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100svh;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;position:relative}
+/* neon grid floor + sun, same feel as the main site */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg .sun{position:absolute;left:50%;top:6%;width:min(420px,90vw);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+  background:repeating-linear-gradient(180deg,#ff4f5e 0 14px,transparent 14px 20px) bottom/100% 45% no-repeat,linear-gradient(180deg,#ff2d86,#ff4f5e);
+  -webkit-mask:linear-gradient(#000 55%,transparent 100%);mask:linear-gradient(#000 55%,transparent 100%);opacity:.22;filter:blur(1px)}
+.bg .grid{position:absolute;left:-50%;right:-50%;bottom:-10%;height:55%;
+  background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/60px 60px;
+  transform:perspective(380px) rotateX(62deg);transform-origin:bottom;animation:run 2.4s linear infinite;
+  -webkit-mask:linear-gradient(transparent,#000 40%);mask:linear-gradient(transparent,#000 40%)}
+@keyframes run{to{background-position:0 60px,0 0}}
+@media (prefers-reduced-motion:reduce){.bg .grid{animation:none}}
+main{max-width:480px;margin:0 auto;padding:28px 18px 40px;text-align:center}
+.cover{display:block;width:min(260px,70vw);height:auto;aspect-ratio:1;object-fit:cover;margin:0 auto;border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 18px 50px rgba(255,45,134,.35)}
+h1{margin:18px 0 4px;line-height:.9}
+h1 .script{display:block;font:400 52px/1 "Mr Dafoe",cursive;color:var(--pink);text-shadow:0 0 14px rgba(255,45,134,.7);transform:rotate(-5deg)}
+h1 .big{display:block;font:900 64px/.9 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;background:linear-gradient(100deg,var(--pink) 10%,#c86bff 50%,var(--blue) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;transform:skewX(-8deg)}
+.tag{color:var(--mute);margin:10px 0 26px;font-weight:500}
+h2{font:900 26px/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;margin:0 0 14px;letter-spacing:.02em}
+.links{display:grid;gap:12px;margin:0 0 34px;padding:0;list-style:none}
+.links a{display:flex;align-items:center;gap:14px;min-height:58px;padding:0 20px;border-radius:14px;background:rgba(29,16,51,.82);border:1px solid rgba(255,255,255,.14);color:var(--ink);text-decoration:none;font:700 21px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;letter-spacing:.02em;backdrop-filter:blur(6px);transition:border-color .15s,transform .15s}
+.links a:hover,.links a:focus-visible{border-color:var(--pink);transform:translateY(-1px)}
+.links a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.links svg{width:26px;height:26px;fill:currentColor;flex:none}
+.links .go{margin-left:auto;color:var(--pink);font-size:24px}
+.links a.main{background:linear-gradient(90deg,var(--pink),var(--blue));border:0;box-shadow:0 0 24px rgba(255,45,134,.45)}
+.links a.main .go{color:#fff}
+.news{background:rgba(29,16,51,.88);border:1px solid var(--line);border-radius:18px;padding:24px 18px;backdrop-filter:blur(6px)}
+.news h2 .script{font:400 1.4em/1 "Mr Dafoe",cursive;color:var(--pink);text-transform:none}
+.news p{color:var(--mute);margin:0 0 16px;font-size:16px}
+form{display:grid;gap:10px}
+input[type=email]{min-height:52px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:var(--ink);font:16px Barlow,sans-serif;padding:0 22px;text-align:center}
+input[type=email]:focus{outline:2px solid var(--blue);outline-offset:2px}
+button{min-height:52px;border-radius:999px;border:0;background:linear-gradient(90deg,var(--pink),var(--blue));color:#fff;font:700 20px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;cursor:pointer;box-shadow:0 0 24px rgba(255,45,134,.45)}
+button:disabled{opacity:.6}
+.sr{position:absolute;left:-9999px}
+.thanks{display:none;font:400 40px/1.1 "Mr Dafoe",cursive;color:var(--blue);margin:6px 0 0}
+.err{display:none;color:#ff8a9b;font-size:14px;margin:8px 0 0}
+small{display:block;margin-top:12px;color:var(--mute);font-size:13px}
+.home{display:inline-block;margin-top:28px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="sun"></div><div class="grid"></div></div>
+
+<main>
+  <img class="cover" src="../cover.jpg" alt="Ready Set Stereo, Listen/Hear album cover" width="800" height="780">
+  <h1><span class="script">ready set</span><span class="big">Stereo</span></h1>
+  <p class="tag" id="tag">Real songs. Real stories. Pick your player.</p>
+
+  <h2 id="listenTitle">Listen</h2>
+  <ul class="links" id="links"></ul>
+
+  <section class="news" aria-labelledby="newsTitle">
+    <h2 id="newsTitle">Get on the <span class="script">list</span></h2>
+    <p>New music, show dates and the occasional bad joke, straight to your inbox.</p>
+    <form id="signup">
+      <label for="email" class="sr">Email address</label>
+      <input id="email" name="email" type="email" required placeholder="you@email.com" autocomplete="email">
+      <input type="hidden" name="source" value="listen-page">
+      <button type="submit">Sign me up</button>
+    </form>
+    <p class="err" id="err" role="alert">Preview only: this form isn't connected yet.</p>
+    <p class="thanks" id="thanks" role="status">You're on the list!</p>
+    <small>No spam. Unsubscribe anytime.</small>
+  </section>
+
+  <a class="home" href="../">readysetstereo.com</a>
+</main>
+
+<script>
+{
+  // ===== EDIT THESE =====
+  // Paste the real links. Any left empty are hidden automatically.
+  const LINKS = [
+    {k: "spotify",   n: "Spotify",          url: "https://open.spotify.com/artist/64RfvwfspqAh61UHHetYuu", main: true},
+    {k: "apple",     n: "Apple Music",      url: "https://music.apple.com/us/artist/ready-set-stereo/1684473745"},
+    {k: "amazon",    n: "Amazon Music",     url: "https://www.amazon.com/music/player/artists/B0C3GS9GB7/ready-set-stereo"},
+    {k: "spotify",   n: "Spotify playlist", url: "https://open.spotify.com/playlist/6dffgY4x0yCHBvCkVjS9sS"},
+    {k: "youtube",   n: "YouTube",          url: ""},
+    {k: "bandcamp",  n: "Bandcamp",         url: ""},
+    {k: "instagram", n: "Instagram",        url: ""}
+  ];
+  // Same MailerLite form action URL as the main site's LIST_ENDPOINT.
+  // Leave empty to preview: the form just shows the thank-you message.
+  const LIST_ENDPOINT = "";
+  // ======================
+
+  const ICON = {
+    spotify: 'M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm4.8 15.2a.7.7 0 0 1-.9.2c-2.5-1.5-5.6-1.8-9.3-1a.7.7 0 1 1-.3-1.3c4-.9 7.5-.5 10.3 1.2.3.2.4.6.2.9zm1.3-2.9a.8.8 0 0 1-1.1.3c-2.8-1.7-7.2-2.2-10.5-1.2a.8.8 0 1 1-.5-1.6c3.8-1.1 8.6-.6 11.8 1.4.4.2.5.7.3 1.1zm.1-3c-3.4-2-9-2.2-12.2-1.2a1 1 0 1 1-.6-1.9c3.7-1.1 9.9-.9 13.8 1.4a1 1 0 0 1-1 1.7z',
+    apple: 'M9 18V5.5l11-2.5v12.5M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zm11-2.5a3 3 0 1 1-3-3 3 3 0 0 1 3 3zM9 9l11-2.5',
+    youtube: 'M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z',
+    amazon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 5a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 2.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z',
+    bandcamp: 'M2 18l6.5-12H22l-6.5 12z',
+    instagram: 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C4.3 2.2 2.2 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.6.1 3.9 1.4 4 4 .1 1 .1 1.4.1 4.1s0 3-.1 4c-.1 2.6-1.4 3.9-4 4-1 .1-1.4.1-4 .1s-3 0-4-.1c-2.6-.1-3.9-1.4-4-4-.1-1-.1-1.4-.1-4s0-3 .1-4c.1-2.6 1.4-3.9 4-4 1-.1 1.3-.1 4-.1z'
+  };
+  const STROKE = {apple: true};
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+  document.getElementById("links").innerHTML = LINKS
+    .filter(l => l.url)
+    .map(l => {
+      const svg = STROKE[l.k]
+        ? `<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="${ICON[l.k]}"/></svg>`
+        : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[l.k]}"/></svg>`;
+      return `<li><a${l.main ? ' class="main"' : ''} href="${esc(l.url)}" target="_blank" rel="noopener">${svg}${esc(l.n)}<span class="go" aria-hidden="true">&rsaquo;</span></a></li>`;
+    }).join("");
+
+  if (!LINKS.some(l => l.url)) {
+    document.getElementById("listenTitle").remove(); document.getElementById("links").remove();
+    document.getElementById("tag").textContent = "Real songs. Real stories.";
+  }
+
+  // Email list (MailerLite): adds the email to the band's list, which triggers the welcome email.
+  const joinList = async form => {
+    if (!LIST_ENDPOINT) return false;
+    const fd = new FormData();
+    fd.append("fields[email]", form.querySelector("input[type=email]").value.trim());
+    fd.append("ml-submit", "1");
+    fd.append("anticsrf", "true");
+    try {
+      const r = await fetch(LIST_ENDPOINT, {method: "POST", body: fd, headers: {Accept: "application/json"}});
+      return r.ok;
+    } catch (err) {
+      // Some browsers block reading MailerLite's reply; the signup still goes through.
+      try { await fetch(LIST_ENDPOINT, {method: "POST", body: fd, mode: "no-cors"}); return true; } catch (e2) { return false; }
+    }
+  };
+
+  const form = document.getElementById("signup");
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const btn = form.querySelector("button");
+    btn.disabled = true;
+    const ok = await joinList(form);
+    btn.disabled = false;
+    document.getElementById("err").style.display = ok ? "none" : "block";
+    if (ok) {
+      form.style.display = "none";
+      document.getElementById("thanks").style.display = "block";
+      try { localStorage.setItem("rss_signed_up", "1"); } catch (err) {}
+    }
+  });
+}
+</script>
+</body>
+</html>
