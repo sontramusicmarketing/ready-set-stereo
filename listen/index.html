@@ -60,7 +60,7 @@ small{display:block;margin-top:12px;color:var(--mute);font-size:13px}
 <div class="bg" aria-hidden="true"><div class="sun"></div><div class="grid"></div></div>
 
 <main>
-  <img class="cover" src="../cover.jpg" alt="Ready Set Stereo, Listen/Hear album cover" width="800" height="780">
+  <img class="cover" src="../cover.jpg?v=2" alt="Ready Set Stereo, Listen/Hear album cover" width="1000" height="1000">
   <h1><span class="script">ready set</span><span class="big">Stereo</span></h1>
   <p class="tag" id="tag">Real songs. Real stories. Pick your player.</p>
 
@@ -69,15 +69,15 @@ small{display:block;margin-top:12px;color:var(--mute);font-size:13px}
 
   <section class="news" aria-labelledby="newsTitle">
     <h2 id="newsTitle">Get on the <span class="script">list</span></h2>
-    <p>New music, show dates and the occasional bad joke, straight to your inbox.</p>
+    <p>New and unreleased music, behind the scenes, and occasional RSS nonsense, straight to your inbox.</p>
     <form id="signup">
       <label for="email" class="sr">Email address</label>
       <input id="email" name="email" type="email" required placeholder="you@email.com" autocomplete="email">
       <input type="hidden" name="source" value="listen-page">
       <button type="submit">Sign me up</button>
     </form>
-    <p class="err" id="err" role="alert">Preview only: this form isn't connected yet.</p>
-    <p class="thanks" id="thanks" role="status">You're on the list!</p>
+    <p class="err" id="err" role="alert">That didn't go through. Check your email address and try again.</p>
+    <p class="thanks" id="thanks" role="status">Almost there! Check your inbox and click the button to confirm.</p>
     <small>No spam. Unsubscribe anytime.</small>
   </section>
 
@@ -90,7 +90,7 @@ small{display:block;margin-top:12px;color:var(--mute);font-size:13px}
   // Paste the real links. Any left empty are hidden automatically.
   const LINKS = [
     {k: "spotify",   n: "Spotify",          url: "https://open.spotify.com/artist/64RfvwfspqAh61UHHetYuu", main: true},
-    {k: "apple",     n: "Apple Music",      url: "https://music.apple.com/us/artist/ready-set-stereo/1684473745"},
+    {k: "apple",     n: "Apple Music",      url: "https://music.apple.com/us/album/listen-hear/1684475297"},
     {k: "amazon",    n: "Amazon Music",     url: "https://www.amazon.com/music/player/artists/B0C3GS9GB7/ready-set-stereo"},
     {k: "spotify",   n: "Spotify playlist", url: "https://open.spotify.com/playlist/6dffgY4x0yCHBvCkVjS9sS"},
     {k: "youtube",   n: "YouTube",          url: ""},
@@ -99,7 +99,7 @@ small{display:block;margin-top:12px;color:var(--mute);font-size:13px}
   ];
   // Same MailerLite form action URL as the main site's LIST_ENDPOINT.
   // Leave empty to preview: the form just shows the thank-you message.
-  const LIST_ENDPOINT = "";
+  const LIST_ENDPOINT = "https://assets.mailerlite.com/jsonp/2849617/forms/206306154748315205/subscribe";
   // ======================
 
   const ICON = {
@@ -136,7 +136,8 @@ small{display:block;margin-top:12px;color:var(--mute);font-size:13px}
     fd.append("anticsrf", "true");
     try {
       const r = await fetch(LIST_ENDPOINT, {method: "POST", body: fd, headers: {Accept: "application/json"}});
-      return r.ok;
+      const j = await r.json().catch(() => null);
+      return r.ok && (!j || j.success !== false);
     } catch (err) {
       // Some browsers block reading MailerLite's reply; the signup still goes through.
       try { await fetch(LIST_ENDPOINT, {method: "POST", body: fd, mode: "no-cors"}); return true; } catch (e2) { return false; }
